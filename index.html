@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Birthday Surprise</title>
+    <style>
+        @font-face { font-family: 'f2'; src: url('font2.ttf'); }
+        @font-face { font-family: 'f3'; src: url('font3.otf'); }
+
+        :root { --burgundy: #3d0007; --cream: #f5f1e6; }
+
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            background-color: var(--burgundy); overflow: hidden; 
+        }
+
+        /* تنسيق نوافذ السؤال */
+        .custom-alert {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 260px; background: rgba(245, 241, 230, 0.98); 
+            border-radius: 12px; text-align: center; z-index: 9999;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: none;
+            padding-top: 20px; overflow: hidden; font-family: 'f2';
+        }
+        .alert-title { color: var(--burgundy); font-weight: bold; margin-bottom: 15px; font-size: 1.1rem; }
+        .alert-btns { display: flex; border-top: 1px solid #ccc; }
+        .alert-btn { 
+            flex: 1; padding: 12px; cursor: pointer; 
+            color: #007AFF; font-weight: bold; border-right: 1px solid #ccc;
+        }
+        .alert-btn:last-child { border-right: none; }
+
+        /* التنسيقات الأساسية */
+        .lace-area { position: absolute; right: -5px; top: 0px; width: 94%; height: 370px; background: url('lace_bg.png') no-repeat right top; background-size: contain; z-index: 1; }
+        .lady-gif { position: absolute; right: 0px; top: 15px; width: 315px; height: auto; z-index: 2; }
+        .gif-text { position: absolute; right: 15px; top: 200px; font-family: 'f2'; color: var(--burgundy); font-weight: bold; font-size: 1.2rem; z-index: 3; }
+        .side-lady { position: absolute; right: 0px; bottom: 170px; width: 220px; height: auto; z-index: 2; }
+        .env-box { position: absolute; left: 15px; top: 35vh; text-align: center; z-index: 10; cursor: pointer; }
+        .envelope-img { width: 130px; }
+
+        .poetry-area { position: absolute; left: 0px; bottom: 6vh; z-index: 10; text-align: center; width: 200px; }
+        .poetry-text { font-family: 'f3'; color: var(--cream); font-size: 1.05rem; line-height: 2.1; margin-bottom: 0px; }
+        .lily-btn { width: 60px; height: auto; cursor: pointer; }
+        .stamp-img { position: absolute; top: 285px; right: 17px; width: 60px; height: auto; z-index: 10; }
+
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; background: rgba(0,0,0,0.85); z-index: 1000; }
+        .cake-modal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; height: 80vh; background: var(--cream); border: 15px solid transparent; border-image: url('lace_bg.png') 30 round; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .back-nav { position: absolute; top: 15px; right: 20px; color: var(--burgundy); font-family: 'f2'; font-weight: bold; cursor: pointer; }
+        .cake-flex { display: flex; align-items: center; justify-content: center; gap: 20px; width: 100%; }
+        .cake-img { width: 150px; height: auto; }
+        .decor-img { width: 90px; height: auto; }
+        .blue-rose { width: 150px; height: auto; }
+        .blow-txt { color: var(--burgundy); font-family: 'f2'; font-size: 1.7rem; margin-top: 20px; }
+
+        .letter-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; background: rgba(0,0,0,0.9); z-index: 2000; justify-content: center; align-items: center; }
+        .postcard { width: 95%; height: 80vh; background: url('postcard_bg.png') no-repeat center; background-size: contain; position: relative; }
+        .letter-back { position: absolute; top: 100px; right: 20px; color: var(--burgundy); font-family: 'f2'; font-weight: bold; cursor: pointer; z-index: 100; }
+        .blur { filter: blur(10px); transition: 0.3s; }
+        .letter-title { position: absolute; top: 50%; right: 20%; font-family: 'f3'; font-size: 1.1rem; color: var(--burgundy); font-weight: bold; }
+        .letter-body { position: absolute; top: 58%; left: 12%; right: 12%; text-align: center; font-family: 'f3'; font-size: 0.85rem; line-height: 1.3; color: var(--burgundy); max-height: 55%; overflow-y: auto; }
+    </style>
+</head>
+<body>
+
+    <div id="alert1" class="custom-alert" style="display: block;">
+        <div class="alert-title">تثقين فيني ؟</div>
+        <div class="alert-btns">
+            <div class="alert-btn" onclick="handleFirstAlert()">اي</div>
+            <div class="alert-btn" onclick="handleFirstAlert()">لا</div>
+        </div>
+    </div>
+
+    <div id="mainUI" class="blur"> 
+        <div class="lace-area"></div>
+        <img src="lady_animated.gif" class="lady-gif">
+        <div class="gif-text">زدتي عاماً ، وأنتِ في كُلِ يومٍ تزدادينَ جمالا</div>
+        <img src="lady_roses.png" class="side-lady">
+
+        <div class="env-box" onclick="showLetter()">
+            <img src="envelope_icon.png" class="envelope-img">
+            <div style="color:var(--cream); font-family:'f2'; font-size:0.9rem; margin-top:5px;">كل عام وأنتِ بخير</div>
+        </div>
+
+        <div class="poetry-area">
+            <div class="poetry-text">
+               وَهَبَ الإلهَ بِكَ الجمالا تَجَّمُلا <br>
+               حتى كأنكَ للجَمَالِ جَمالَ<br>
+               ولو كُنتِ في أيامِ يوسُفٍ لم تَكُن<br>
+               بِجَمَالِ يوسفَ تُضّرَبُ الأمثالَ
+            </div>
+            <img src="white_lily.png" class="lily-btn" onclick="showCake()">
+            <span style="color:var(--cream); font-family:'f2'; display:block; font-size:0.8rem; margin-top:5px;">اضغطي القطوه اول !</span>
+        </div>
+    </div>
+
+    <div class="overlay" id="cakeOverlay">
+        <div class="cake-modal">
+            <div class="back-nav" onclick="hideCake()">عودة للظرف</div>
+            <div class="cake-flex">
+                <img src="extra_photo.png" class="decor-img">
+                <img src="cake_candles_on.gif" id="cakeGif" class="cake-img">
+                <img src="blue_bouquet.png" class="blue-rose">
+            </div>
+            <div class="blow-txt" id="status">انفخي الشموع !</div>
+        </div>
+    </div>
+
+    <div class="letter-overlay" id="letterUI">
+        <div class="postcard">
+            <img src="stamp.png" class="stamp-img">
+            <div class="letter-back" onclick="hideLetter()">عودة</div>
+            <div class="letter-title">الى ابرار</div>
+            <div class="letter-body">
+                السلام عليكم ورحمة الله وبركاته<br><br>
+اعرف انك تخافين مني وماتثقين فيني وما الومك بحكم علاقتنا الجديده لكن اوعدك اني ما اخون ثقتك ولا اكسرك ولا اخذلك و بكون شخص يستاهل ثقتك و شخص يساعدك بكل وقت وبكل زمان ، كل عام وانتي بخير                <strong>من عمر</strong>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="background.mp3" loop></audio>
+    <audio id="clap" src="claps.mp3"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function handleFirstAlert() {
+            document.getElementById('alert1').style.display = 'none';
+            document.getElementById('mainUI').classList.remove('blur');
+            const bg = document.getElementById('bgMusic');
+            bg.play().catch(e => console.log("تفاعل مطلوب"));
+        }
+
+        function showCake() { 
+            document.getElementById('bgMusic').pause(); // توقف الموسيقى فقط هنا
+            document.getElementById('mainUI').classList.add('blur'); 
+            document.getElementById('cakeOverlay').style.display = 'block'; 
+            startBlow(); 
+        }
+
+        function hideCake() { 
+            document.getElementById('mainUI').classList.remove('blur'); 
+            document.getElementById('cakeOverlay').style.display = 'none'; 
+            document.getElementById('bgMusic').play(); 
+        }
+        
+        function showLetter() { 
+            // الموسيقى تبقى شغالة ولا تتوقف عند فتح الظرف
+            document.getElementById('letterUI').style.display = 'flex'; 
+        }
+
+        function hideLetter() { 
+            document.getElementById('letterUI').style.display = 'none'; 
+        }
+
+        function startBlow() {
+            navigator.mediaDevices.getUserMedia({ audio: true }).then(s => {
+                const ac = new AudioContext(); const an = ac.createAnalyser();
+                ac.createMediaStreamSource(s).connect(an); const d = new Uint8Array(an.frequencyBinCount);
+                function l() {
+                    an.getByteFrequencyData(d);
+                    if (d.reduce((a, b) => a + b) / d.length > 50) {
+                        document.getElementById('cakeGif').src = 'cake_candles_off.gif';
+                        document.getElementById('status').innerText = 'كل عام وأنتِ بخير';
+                        document.getElementById('clap').play();
+                        confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+                        s.getTracks().forEach(t => t.stop());
+                    } else if (document.getElementById('cakeOverlay').style.display === 'block') requestAnimationFrame(l);
+                }
+                l();
+            }).catch(e => console.log("Audio needed for candles"));
+        }
+    </script>
+</body>
+</html>
